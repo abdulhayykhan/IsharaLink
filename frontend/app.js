@@ -547,12 +547,13 @@ function captureCurrentFrame(leftLandmarks, rightLandmarks) {
 
   // Ensure sufficient frames are captured:
   // Reached targetMaxFrames (60), or base duration elapsed with at least 20 frames,
-  // or safety timeout (4200ms) for low-FPS webcams.
+  // or safety timeout (4200ms) once >=12 frames are collected, or hard timeout (7500ms) for heavy CPU load.
   const reachedMax = count >= CONFIG.targetMaxFrames;
   const reachedDurationWithTarget = elapsed >= CONFIG.captureDurationMs && count >= CONFIG.targetMinFrames;
-  const reachedSafetyTimeout = elapsed >= 4200;
+  const reachedSafetyTimeout = elapsed >= 4200 && count >= 12;
+  const reachedHardTimeout = elapsed >= 7500;
 
-  if (reachedMax || reachedDurationWithTarget || reachedSafetyTimeout) {
+  if (reachedMax || reachedDurationWithTarget || reachedSafetyTimeout || reachedHardTimeout) {
     stopRecording();
   }
 }
